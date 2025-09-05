@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+  <h2 class="mb-4">Your Applications</h2>
+
+  {% if applications %}
+    <ul class="list-group">
+      {% for app in applications %}
+        <li class="list-group-item">
+          You applied to 
+          <strong>{{ app.job.title }}</strong> ({{ app.job.location }})<br>
+          <small class="text-muted">Posted by: {{ app.job.employer.email }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-info">You haven’t applied to any jobs yet.</div>
+  {% endif %}
+</div>
+{% endblock %}
+

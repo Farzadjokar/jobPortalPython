@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+
+  <h2 class="mb-4">Your Job Listings</h2>
+
+  {% if jobs %}
+    <ul class="list-group mb-5">
+      {% for job in jobs %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          <div>
+            <strong>{{ job.title }}</strong>
+          </div>
+          <div>
+            <a href="{% url 'job_detail' job.pk %}" class="btn btn-sm btn-outline-primary me-1">View</a>
+            <a href="{% url 'job_edit' job.pk %}" class="btn btn-sm btn-outline-warning me-1">Edit</a>
+            <a href="{% url 'job_delete' job.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-info">No jobs posted yet.</div>
+  {% endif %}
+
+  <h3 class="mb-3">Applications Received</h3>
+
+  {% if applications %}
+    <ul class="list-group">
+      {% for app in applications %}
+        <li class="list-group-item">
+          <p class="mb-1">
+            <strong>{{ app.seeker.email }}</strong> applied to 
+            <em>{{ app.job.title }}</em>
+          </p>
+          <a href="" class="btn btn-sm btn-primary">Download Resume</a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="alert alert-secondary">No applications received yet.</div>
+  {% endif %}
+
+</div>
+{% endblock %}
+
